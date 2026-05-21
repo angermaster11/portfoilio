@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background-color: #FAFAF9;
+  color: #1A1A1A;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #FAFAF9;
+  color: #1A1A1A;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Instrument Serif", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #1A1A1A;
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+
+/* ── Layout ── */
+.section-padding {
+  @apply px-6 sm:px-10 lg:px-24;
+}
+.section-spacing {
+  @apply py-24 sm:py-28 lg:py-32;
+}
+.editorial-title {
+  @apply text-[2.75rem] sm:text-[3.5rem] lg:text-[4.25rem] leading-[1.08] tracking-tight;
+}
+
+/* ── Navigation ── */
+.glass-nav {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(250, 250, 249, 0.85);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.nav-link {
+  @apply text-[13px] tracking-[0.06em] text-ink/45 font-medium transition-all duration-300;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: #1A1A1A;
+  transition: width 0.3s ease;
+}
+.nav-link.active::after,
+.nav-link:hover::after { width: 100%; }
+.nav-link.active,
+.nav-link:hover { @apply text-ink; }
+
+/* ── Misc ── */
+.tag-row {
+  @apply flex flex-wrap items-center gap-2 text-sm text-ink/60;
+}
+
+.card-clean {
+  @apply bg-white border border-line/60 rounded-2xl transition-all duration-300;
+}
+.card-clean:hover {
+  @apply shadow-card-hover border-line;
+}
+
+.card-border {
+  @apply border border-line bg-white;
+}
+
+.project-number {
+  @apply text-6xl font-serif text-ink/[0.04];
+}
+
+/* ── Section Label ── */
+.section-label {
+  @apply text-[11px] uppercase tracking-[0.25em] font-medium text-ink/35;
+}
+
+/* ── Divider ── */
+.section-divider {
+  @apply mx-auto h-px w-16 bg-ink/10;
+}
+
+/* ── Skill badge ── */
+.skill-badge {
+  @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink/70 transition-all duration-300;
+}
+.skill-badge:hover {
+  @apply border-ink/20 text-ink shadow-subtle;
+  transform: translateY(-1px);
+}
